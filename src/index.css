@@ -1,0 +1,14 @@
+@import "tailwindcss";
+
+@theme {
+  --color-navy-950: #050b1f;
+  --color-navy-900: #0a1628;
+  --color-navy-800: #112240;
+  --color-navy-700: #1b3358;
+  --color-electric: #ffd60a;
+  --color-electric-hover: #ffe14d;
+}
+
+body {
+  @apply bg-navy-900 text-white antialiased;
+}
