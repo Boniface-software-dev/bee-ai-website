@@ -20,8 +20,7 @@ const pillars = [
   {
     icon: Globe,
     title: 'International reach',
-    text: 'We work with businesses across borders, adapting to different markets and ways of working.',
-  },
+    text: 'We operate remotely from Nairobi, Kenya, and work with businesses in Kenya and across borders, adapting to different markets and ways of working.',  },
 ]
 
 export default function About() {

@@ -11,6 +11,8 @@ export default function Footer() {
           <p className="mt-1 text-sm text-white/60">
             Automate Smarter. Grow Faster.
           </p>
+          <p className="mt-1 text-sm text-white/50">
+            Remote-first from Nairobi, Kenya          </p>
         </div>
         <div className="flex gap-6 text-sm text-white/70">
           <Link to="/services" className="hover:text-electric">Services</Link>
