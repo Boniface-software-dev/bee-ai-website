@@ -10,7 +10,7 @@ export default function Portfolio() {
           Portfolio
         </p>
         <h1 className="mt-4 text-5xl font-bold leading-tight tracking-tight md:text-6xl">
-          Projects and <span className="text-electric">demonstrations</span>
+          Projects and <span className="text-electric">Demonstrations</span>
         </h1>
         <p className="mx-auto mt-6 max-w-2xl text-lg text-white/70">
           See how intelligent automation can work in practice across sales, operations, research and support.
@@ -46,7 +46,7 @@ export default function Portfolio() {
                 </div>
                 <div>
                   <dt className="text-sm font-semibold text-white">The outcome</dt>
-                  <dd className="mt-1 italic text-white/50">{project.outcome}</dd>
+                  <dd className="mt-1 text-white/65">{project.outcome}</dd>
                 </div>
               </dl>
             </article>
