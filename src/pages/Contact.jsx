@@ -1,7 +1,14 @@
 import { useState } from 'react'
 import { Mail, MapPin, CheckCircle2, AlertCircle, Send } from 'lucide-react'
 import { services } from '../data/services.js'
+import Seo from '../components/Seo.jsx'
 
+      <Seo
+        title="Contact"
+        description="Book a free consultation with BEE AI Automation Agency, based in Nairobi, Kenya, serving clients locally and internationally."
+        path="/contact"
+      />
+      
 const initialForm = {
   name: '',
   email: '',

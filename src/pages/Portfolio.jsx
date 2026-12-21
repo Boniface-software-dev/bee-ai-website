@@ -1,6 +1,13 @@
 import { Link } from 'react-router-dom'
 import { ArrowUpRight } from 'lucide-react'
 import { projects } from '../data/portfolio.js'
+import Seo from '../components/Seo.jsx'
+
+    <Seo
+        title="Portfolio"
+        description="Demonstrations of AI automation for sales, operations, research and customer support, from BEE AI Automation Agency."
+        path="/portfolio"
+    />
 
 export default function Portfolio() {
   return (

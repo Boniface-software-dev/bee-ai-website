@@ -2,7 +2,13 @@ import { Link } from 'react-router-dom'
 import { ArrowUpRight, Clock, Layers, TrendingUp } from 'lucide-react'
 import Hero from '../components/Hero.jsx'
 import ServicesPreview from '../components/ServicesPreview.jsx'
+import Seo from '../components/Seo.jsx'
 
+      <Seo
+        description="BEE AI Automation Agency helps businesses save time, streamline operations and grow with AI agents, workflow automation and custom AI solutions. Remote-first from Nairobi, Kenya."
+        path="/"
+      />
+      
 const benefits = [
   {
     icon: Clock,

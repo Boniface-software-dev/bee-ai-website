@@ -1,7 +1,12 @@
 import { Link } from 'react-router-dom'
 import { ArrowUpRight, Check } from 'lucide-react'
 import { services } from '../data/services.js'
-
+import Seo from '../components/Seo.jsx'
+      <Seo
+        title="AI Automation Services"
+        description="Six AI automation services: AI agents and chatbots, workflow automation, lead generation, sales and support automation, research automation and custom AI integrations."
+        path="/services"
+      />
 export default function Services() {
   return (
     <>

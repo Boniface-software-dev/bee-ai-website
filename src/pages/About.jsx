@@ -1,6 +1,13 @@
 import { Link } from 'react-router-dom'
 import { ArrowUpRight, Lightbulb, ShieldCheck, Handshake, Globe } from 'lucide-react'
+import Seo from '../components/Seo.jsx'
 
+      <Seo
+        title="About"
+        description="Learn about BEE AI Automation Agency, a remote-first AI automation agency based in Nairobi, Kenya, serving clients locally and internationally."
+        path="/about"
+      />
+      
 const pillars = [
   {
     icon: Lightbulb,
