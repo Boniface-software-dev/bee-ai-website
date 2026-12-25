@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://eliteai.tools/</loc></url>
-  <url><loc>https://eliteai.tools/services</loc></url>
-  <url><loc>https://eliteai.tools/about</loc></url>
-  <url><loc>https://eliteai.tools/portfolio</loc></url>
-  <url><loc>https://eliteai.tools/contact</loc></url>
+  <url><loc>https://bee-ai-website.vercel.app/</loc></url>
+  <url><loc>https://bee-ai-website.vercel.app/services</loc></url>
+  <url><loc>https://bee-ai-website.vercel.app/about</loc></url>
+  <url><loc>https://bee-ai-website.vercel.app/portfolio</loc></url>
+  <url><loc>https://bee-ai-website.vercel.app/contact</loc></url>
 </urlset>

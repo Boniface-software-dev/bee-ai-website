@@ -1,6 +1,6 @@
 import { Helmet } from 'react-helmet-async'
 
-const SITE_URL = 'https://eliteai.tools'
+const SITE_URL = 'https://bee-ai-website.vercel.app'
 const DEFAULT_IMAGE = `${SITE_URL}/og-image.png`
 
 export default function Seo({ title, description, path = '/', noindex = false }) {

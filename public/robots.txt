@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://eliteai.tools/sitemap.xml
+Sitemap: https://bee-ai-website.vercel.app/sitemap.xml
