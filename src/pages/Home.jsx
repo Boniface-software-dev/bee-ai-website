@@ -1,6 +1,8 @@
 import { Link } from 'react-router-dom'
 import { ArrowUpRight, Clock, Layers, TrendingUp } from 'lucide-react'
 import Hero from '../components/Hero.jsx'
+import ToolsStrip from '../components/ToolsStrip.jsx'
+import Reveal from '../components/Reveal.jsx'
 import ServicesPreview from '../components/ServicesPreview.jsx'
 import Seo from '../components/Seo.jsx'
 
@@ -55,6 +57,8 @@ export default function Home() {
     <>
       <Hero />
 
+      <ToolsStrip />
+
       <section className="border-y border-white/10 bg-navy-800/40">
         <div className="mx-auto grid max-w-7xl gap-10 px-6 py-20 md:grid-cols-3">
           {benefits.map(({ icon: Icon, title, text }) => (
@@ -67,7 +71,9 @@ export default function Home() {
         </div>
       </section>
 
-      <ServicesPreview />
+      <Reveal>
+        <ServicesPreview />
+      </Reveal>
 
       <section className="mx-auto max-w-7xl px-6 py-24">
         <div className="max-w-2xl">

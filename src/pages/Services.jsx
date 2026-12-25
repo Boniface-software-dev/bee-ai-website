@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom'
 import { ArrowUpRight, Check } from 'lucide-react'
 import { services } from '../data/services.js'
+import ToolsWeUse from '../components/ToolsWeUse.jsx'
 import Seo from '../components/Seo.jsx'
       <Seo
         title="AI Automation Services"
@@ -58,6 +59,7 @@ export default function Services() {
           })}
         </div>
       </section>
+      <ToolsWeUse />
 
       <section className="mx-auto max-w-7xl px-6 pb-24">
         <div className="flex flex-col items-start justify-between gap-6 rounded-3xl border border-white/10 bg-navy-800/60 p-10 md:flex-row md:items-center md:p-14">
