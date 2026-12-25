@@ -69,10 +69,9 @@ export default async function handler(req, res) {
       },
     )
     if (!response.ok) {
-      const detail = await response.text()
-      console.error('Gemini error:', response.status, detail)
+      console.error('Gemini error:', response.status, await response.text())
       return res.status(502).json({
-        error: `Gemini returned ${response.status}. ${detail.slice(0, 300)}`,
+        error: 'The assistant is unavailable right now. Please try again shortly.',
       })
     }
 
