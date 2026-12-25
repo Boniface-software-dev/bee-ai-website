@@ -48,8 +48,19 @@ export default function AiAssistant() {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ messages: history }),
       })
-      const data = await res.json()
-      if (!res.ok) throw new Error(data.error || 'Something went wrong.')
+      const text = await res.text()
+      let data = {}
+      try {
+        data = text ? JSON.parse(text) : {}
+      } catch {
+        data = {}
+      }
+      if (!res.ok) {
+        throw new Error(data.error || `The assistant returned an error (${res.status}). Please try again.`)
+      }
+      if (!data.reply) {
+        throw new Error('The assistant sent an empty reply. Please try again.')
+      }
       setMessages((m) => [...m, { role: 'assistant', content: data.reply }])
     } catch (err) {
       setError(err.message || 'Something went wrong. Please try again.')
