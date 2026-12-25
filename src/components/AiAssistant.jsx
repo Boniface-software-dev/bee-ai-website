@@ -24,6 +24,7 @@ export default function AiAssistant() {
   const [showForm, setShowForm] = useState(false)
   const [contact, setContact] = useState({ name: '', email: '', phone: '' })
   const [sendState, setSendState] = useState('idle') // idle | sending | sent | error
+  const [enquiryError, setEnquiryError] = useState('')
   const endRef = useRef(null)
 
   useEffect(() => {
@@ -83,16 +84,35 @@ export default function AiAssistant() {
       return
     }
 
+  async function sendEnquiry(e) {
+    e.preventDefault()
+    if (!contact.name.trim() || !isEmail(contact.email)) {
+      setEnquiryError('Please enter your name and a valid email address.')
+      setSendState('error')
+      return
+    }
+
     setSendState('sending')
+    setEnquiryError('')
     try {
       const res = await fetch('/api/enquiry', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ ...contact, transcript: buildTranscript() }),
       })
-      if (!res.ok) throw new Error()
+      const text = await res.text()
+      let data = {}
+      try {
+        data = text ? JSON.parse(text) : {}
+      } catch {
+        data = {}
+      }
+      if (!res.ok) {
+        throw new Error(data.error || `Enquiry failed (${res.status}). Please try again.`)
+      }
       setSendState('sent')
-    } catch {
+    } catch (err) {
+      setEnquiryError(err.message || 'Could not send your details. Please try again.')
       setSendState('error')
     }
   }
@@ -198,9 +218,7 @@ export default function AiAssistant() {
                     </button>
                   </div>
                   {sendState === 'error' && (
-                    <p className="text-xs text-red-300">
-                      Please check your name and email, then try again.
-                    </p>
+                    <p className="text-xs text-red-300">{enquiryError}</p>
                   )}
                 </form>
               ) : (
