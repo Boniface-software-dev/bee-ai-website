@@ -15,6 +15,15 @@ const starters = [
 
 const isEmail = (value) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value.trim())
 
+async function readJson(res) {
+  const text = await res.text()
+  try {
+    return text ? JSON.parse(text) : {}
+  } catch {
+    return {}
+  }
+}
+
 export default function AiAssistant() {
   const [open, setOpen] = useState(false)
   const [messages, setMessages] = useState([GREETING])
@@ -49,15 +58,11 @@ export default function AiAssistant() {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ messages: history }),
       })
-      const text = await res.text()
-      let data = {}
-      try {
-        data = text ? JSON.parse(text) : {}
-      } catch {
-        data = {}
-      }
+      const data = await readJson(res)
       if (!res.ok) {
-        throw new Error(data.error || `The assistant returned an error (${res.status}). Please try again.`)
+        throw new Error(
+          data.error || `The assistant returned an error (${res.status}). Please try again.`,
+        )
       }
       if (!data.reply) {
         throw new Error('The assistant sent an empty reply. Please try again.')
@@ -80,13 +85,6 @@ export default function AiAssistant() {
   async function sendEnquiry(e) {
     e.preventDefault()
     if (!contact.name.trim() || !isEmail(contact.email)) {
-      setSendState('error')
-      return
-    }
-
-  async function sendEnquiry(e) {
-    e.preventDefault()
-    if (!contact.name.trim() || !isEmail(contact.email)) {
       setEnquiryError('Please enter your name and a valid email address.')
       setSendState('error')
       return
@@ -100,13 +98,7 @@ export default function AiAssistant() {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ ...contact, transcript: buildTranscript() }),
       })
-      const text = await res.text()
-      let data = {}
-      try {
-        data = text ? JSON.parse(text) : {}
-      } catch {
-        data = {}
-      }
+      const data = await readJson(res)
       if (!res.ok) {
         throw new Error(data.error || `Enquiry failed (${res.status}). Please try again.`)
       }
