@@ -22,8 +22,11 @@ export default function Navbar() {
   return (
     <header className="sticky top-0 z-50 border-b border-white/10 bg-navy-900/90 backdrop-blur">
       <nav className="mx-auto flex max-w-7xl items-center justify-between px-6 py-4">
-        <Link to="/" onClick={close} className="text-xl font-bold tracking-tight">
-          BEE <span className="text-electric">AI</span>
+        <Link to="/" onClick={close} className="flex items-center gap-3 text-xl font-bold tracking-tight">
+          <img src="/bee.svg" alt="" width="36" height="36" className="h-9 w-9" />
+          <span>
+            BEE <span className="text-electric">AI</span>
+          </span>
         </Link>
 
         <ul className="hidden items-center gap-8 md:flex">
